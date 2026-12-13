@@ -1,0 +1,82 @@
+version: "v0.4"
+project:
+  name: "Quantum capacity of the symmetric platypus channel"
+  description: >-
+    For the fixed symmetric qutrit platypus channel, the maximum coherent information
+    at every finite block length m is m times the base-two logarithm of the golden ratio.
+    The same value per use is attained by a product input, and the supremum over
+    positive block lengths is the single-use value.
+  authors:
+    - "John Tripodo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "John Tripodo"
+classification:
+  arxiv: ["quant-ph", "math.IT"]
+  msc2020: ["81P45", "94A17", "03B35"]
+sources:
+  - title: "The quantum capacity of the symmetric platypus channel"
+    type: "preprint"
+    authors: ["John Tripodo"]
+    location: "https://hexagonmath.org/2612.01542v1"
+    relationship: "formalizes"
+    note: "Theorem 1. Lean computes the literal finite-block maximum and supplies the regularized value."
+    license: "CC BY 4.0"
+  - title: "Quantum capacity of the symmetric platypus channel"
+    type: "problem catalog"
+    id: "op_dfb4aa012543d43a"
+    location: "https://qiqc-op.com/problem/op_dfb4aa012543d43a/"
+    relationship: "background"
+    note: "The exact channel, unrestricted input domain, bit units, and regularization are specified here."
+  - title: "The platypus of the quantum channel zoo"
+    authors: ["Felix Leditzky", "Debbie Leung", "Vikesh Siddhu", "Graeme Smith", "John A. Smolin"]
+    id: "10.1109/TIT.2023.3245985"
+    type: "article"
+    relationship: "background"
+    note: "Original channel and entropy reduction. No spin-alignment conjecture is assumed here."
+status:
+  scope: >-
+    The advertised declarations cover every finite block length for the fixed symmetric
+    isometry, over all complex positive semidefinite trace-one input matrices. They
+    compute the coherent-information regularization in the Zoo statement. No claim for
+    a different parameter, channel assistance, or the general spin-alignment conjecture;
+    the coding theorem equating regularized coherent information to operational capacity
+    is not independently formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI ChatGPT"]
+      framework: "ChatGPT and Lean 4"
+      tool_setup: "AI proof development and statement audit, Lean Mathlib tactics and trust-zero replay."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud workstation"
+      prompting_notes: "Formalize the exact Zoo claim without additional assumptions; check all finite tensor powers."
+  spend_usd: "not tracked"
+  notes: "John Tripodo is the responsible maintainer. The proof development and underlying manuscript were primarily AI-generated."
+fidelity:
+  divergences: >-
+    The proof uses full diagonal entropy domination on the receiver, avoiding an
+    explicit entropy-concavity argument for the pinching average. Both formulations
+    give the same unrestricted bound. No extra mathematical hypotheses.
+review:
+  status: "self-assessed"
+  notes: "Independent AI review of the written argument and separate statement audit; no human mathematical validation claimed."
+alignment:
+  namespace: "SymmetricPlatypus"
+  statements:
+    - source: "Hexagon 2612.01542v1, Theorem 1; QIQCOP Zoo Eq. (2)"
+      lean: "SymmetricPlatypus.max_coherent_information"
+      module: "Solution"
+      status: "proved"
+      note: "Attained finite-block maximum, for all complex density matrices."
+    - source: "Hexagon 2612.01542v1, Theorem 1; QIQCOP Zoo capacity definition"
+      lean: "SymmetricPlatypus.quantum_capacity"
+      module: "Solution"
+      status: "proved"
+      note: "The exact supremum over positive finite block sizes."
+acknowledgements: "Lean and Mathlib; original channel and prior entropy results credited in the preprint."
